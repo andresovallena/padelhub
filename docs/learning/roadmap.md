@@ -1,6 +1,6 @@
 # PadelHub learning and implementation roadmap
 
-Build a working booking flow early, then deepen your understanding through changes and failure cases. Follow the checkpoints in order. The PRD defines the product requirements; this roadmap defines exercises and evidence that you understand the implementation.
+This is the original planning reference, not a fixed syllabus or a live backlog. Its checkpoints are examples that can be reordered, skipped when already understood, or supplemented as the product develops. Do not continually expand this document. For each area, follow the [AI learning guide](ai-learning-guide.md) and create a short plan in conversation based on current progress and the [PRD](../../prd_PadelHub.md).
 
 Start coding after checkpoints 1–3. Aim to spend your first two or three focused sessions on those checkpoints, adjusting for your experience. This is a preparation timebox, not a promise about how quickly you should learn. If a foundation blocks you, practice that specific gap and continue. You do not need to finish a Java, Spring, SQL, or React course first.
 
@@ -8,9 +8,9 @@ Start coding after checkpoints 1–3. Aim to spend your first two or three focus
 
 Check a box when you have produced its result. A learning checkpoint is complete when you can perform its completion check with your editor, tests, and documentation, without the agent supplying the reasoning. You can ask the agent for a review afterward.
 
-Keep one working note with your scenarios, sketches, predictions, and unresolved questions. Paper is fine. Use one concept and one observable behavior per session, following your learning_with_ai.md contract.
+Keep one working note with your scenarios, sketches, predictions, and unresolved questions. Paper is fine. Use one concept and one observable behavior per session, following the [AI learning guide](ai-learning-guide.md).
 
-Standalone exercises and experiments live in `../padelhub-learning/`, outside the product repository. The existing SQL and HTTP examples are in `../padelhub-learning/exercises/`. Keep product source, the PRD, and this roadmap in `padelhub`. You execute learning commands yourself; the agent explains them and reviews your output unless you explicitly delegate execution.
+Standalone exercises live in `padelhub-learning/exercises/`, beside the `padelhub` repository. Product code stays in this repository; the PRD stays at its root and learning documentation lives in `docs/learning/`. You execute learning commands yourself; the agent explains them and reviews your output unless you explicitly delegate execution.
 
 For a 90-minute session, try 10 minutes to choose a behavior and predict it, 55 minutes to build or investigate, 15 minutes to verify and explain, and 10 minutes for a small independent change and your next step. Adapt the split when setup or debugging takes longer.
 
@@ -18,7 +18,7 @@ For a 90-minute session, try 10 minutes to choose a behavior and predict it, 55 
 
 **Learn:** requirements analysis, acceptance scenarios, and invariants. An invariant is a rule that must remain true across operations, including failures and competing requests.
 
-The exercise you remember from your lecture may have been scenario modeling or acceptance criteria. The useful move is to turn prose into situations with observable outcomes before choosing implementation details.
+Turn requirements into situations with observable outcomes before choosing implementation details.
 
 - [ ] Read the PRD and write one sentence describing the first release: what a player can accomplish from search through cancellation.
 - [ ] Make two lists: first release and second release. Put waitlist subscriptions and cancellation notifications in the second list. Keep payments and the other explicitly deferred features outside both.
@@ -51,7 +51,7 @@ Write your own scenarios for a successful booking, overlapping booking attempts,
 
 **Completion check:** choose one scenario and explain what a tester would observe and what must be true in the database. You should be able to do this without mentioning Spring or React.
 
-**Why this matters at work:** these examples give product, engineering, and testing a concrete behavior to discuss. They also expose missing decisions before those decisions become code. The exact document format is less important than making the behavior testable. No particular employer's process is assumed here.
+**Purpose:** make requirements testable and expose missing decisions before implementation.
 
 ## Checkpoint 2 Sketch the domain and request flow
 
@@ -127,7 +127,7 @@ Your first sketch may need changes. That is expected. Do not try to design every
 **Learn:** transactions, race conditions, database constraints, error mapping, and idempotency.
 
 - [ ] Draw an interleaving where two requests both read that a court is available before either writes.
-- [ ] Add the exclusion constraint directly on confirmed bookings through Flyway. Use the interval example in learning_with_ai.md to explain why uniqueness on a start time alone is insufficient.
+- [ ] Add the exclusion constraint directly on confirmed bookings through Flyway. Use the interval example in the [AI learning guide](ai-learning-guide.md) to explain why uniqueness on a start time alone is insufficient.
 - [ ] Implement booking creation with server validation and one transaction covering the related writes.
 - [ ] Translate an exclusion conflict into HTTP 409 while preserving the separate handling of unrelated persistence errors.
 - [ ] Implement player-scoped idempotency keys and store the result atomically with the booking. Reject a reused key with different request content.
@@ -215,8 +215,8 @@ Choose a concrete question that interests you rather than starting all of these 
 
 ## Your next session
 
-- [ ] Begin checkpoint 4 by checking your development tools yourself: `java -version`, `javac -version`, and `docker --version`. Share the output before installing or changing anything.
-- [ ] Create the Spring Boot backend with guidance, inspect its generated structure, and start it yourself. Use the PRD's Java 21 and Maven stack; a Maven wrapper can provide the project build command.
+- [ ] Begin checkpoint 4 with the agreed Java 25 and Maven stack. Java and javac have been checked; Docker was not available on the command path. Set up PostgreSQL when connecting the first endpoint to persistence.
+- [ ] Create the Spring Boot backend with guidance, inspect its generated structure, and start it yourself. Use the PRD's Java 25 and Maven stack; a Maven wrapper can provide the project build command.
 - [ ] Implement a first product endpoint that returns court data. A temporary static response can teach routing and JSON before connecting it to PostgreSQL; do not count that as completion of checkpoint 4.
 - [ ] Send a request with curl, identify the response, and trace the request into your Java controller.
 - [ ] Connect the endpoint to PostgreSQL through JDBC and a Flyway migration, then add the minimal React view described in checkpoint 4.

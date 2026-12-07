@@ -47,7 +47,7 @@ Main entities: player, court, club opening hours, booking, subscription, and not
 
 ## Stack and scope
 
-Java 21, Spring Boot MVC, Spring JDBC, and PostgreSQL make SQL and transaction decisions explicit. Flyway versions the constraint and migrations. React with TypeScript supports the search, conflict, and notification flows. Maven, JUnit, and Testcontainers run tests against real PostgreSQL. Playwright covers the two-player journey; Docker Compose starts the application and database; GitHub Actions runs tests on every change. One backend and one database are sufficient for both releases. Payments, multi-club management, rankings, and external messaging are deferred to a later version.
+Java 25, Spring Boot MVC, Spring JDBC, and PostgreSQL make SQL and transaction decisions explicit. Flyway versions the constraint and migrations. React with TypeScript supports the search, conflict, and notification flows. Maven, JUnit, and Testcontainers run tests against real PostgreSQL. Playwright covers the two-player journey; Docker Compose starts the application and database; GitHub Actions runs tests on every change. One backend and one database are sufficient for both releases. Payments, multi-club management, rankings, and external messaging are deferred to a later version.
 
 ## Acceptance tests and delivery order
 
